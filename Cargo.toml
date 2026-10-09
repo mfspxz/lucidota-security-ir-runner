@@ -1,0 +1,10 @@
+[package]
+name = "ir-runner"
+version = "0.1.0"
+edition = "2021"
+description = "sec-011: incident response — playbook runbooks as executable drills against a simulated environment"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
