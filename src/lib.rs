@@ -9,6 +9,8 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use thiserror::Error;
 
+pub mod organelle;
+
 #[derive(Error, Debug, PartialEq, Eq)]
 pub enum IrError {
     #[error("step {0} failed: {1}")]
