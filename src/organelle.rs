@@ -166,7 +166,7 @@ mod tests {
         let ctx = CallContext::new("ir-test", vec![]);
 
         let inv = host.call(&ctx, "ir", "playbooks", serde_json::json!({})).expect("playbooks");
-        let pbs = inv["playbooks"].as_array().unwrap();
+        let pbs = inv.output["playbooks"].as_array().unwrap();
         assert_eq!(pbs.len(), 3);
         assert!(pbs.iter().any(|p| p["id"] == serde_json::json!("IR-1")));
 
@@ -176,9 +176,9 @@ mod tests {
             let rep = host
                 .call(&ctx, "ir", "drill", serde_json::json!({"name": id}))
                 .expect("drill call");
-            assert_eq!(rep["playbook_id"], serde_json::json!(id));
-            assert!(rep["steps"].as_array().unwrap().len() > 0);
-            if rep["contained"].as_bool().unwrap_or(false) {
+            assert_eq!(rep.output["playbook_id"], serde_json::json!(id));
+            assert!(rep.output["steps"].as_array().unwrap().len() > 0);
+            if rep.output["contained"].as_bool().unwrap_or(false) {
                 contained += 1;
             }
         }
